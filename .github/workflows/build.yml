@@ -1,0 +1,26 @@
+name: Build spoofer
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Compile
+        run: cl /EHsc /O2 /std:c++17 /Fe:spoofer.exe spoof.cpp advapi32.lib ole32.lib
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spoofer-exe
+          path: spoofer.exe
